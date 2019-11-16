@@ -1,5 +1,3 @@
-# Data Mappings
-
 *csv_converter* takes tabulated data in the form of arrays or hashes and then groups and transforms such data based on the mappings provided. There are two ways to provide such mappings: YAML files or ruby hashes. The following instructions and examples will assume the following CSV data is being processed (for a more complex example checkout the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec)):
 
 ```
