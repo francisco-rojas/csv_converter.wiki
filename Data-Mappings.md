@@ -1,20 +1,87 @@
-*csv_converter* takes tabulated data in the form of arrays or hashes and then groups and transforms such data based on the mappings provided. There are two ways to provide such mappings: YAML files or ruby hashes. The following instructions and examples will assume the following CSV data is being processed (for a more complex example checkout the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec)):
+*csv_converter* takes tabulated data in the form of arrays or hashes and then groups and transforms such data based on the mappings provided. There are two ways to provide such mappings: YAML files or ruby hashes. These instructions and examples assume that the following _vehicle_owners.csv_ file is being processed (for a more complex example check out the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec)):
 
 ```
-First Name, Last Name, Make, Model, Year, Color
-John, Smith, Ford, Mustang, 2000, Black
-Julian, Moore, Toyota, Yaris, 2005, Red
-Joe, Black, Volvo, V40, 2015, Gold
+First Name,Last Name,Make,Model,Year,Color,Purchase Date
+John,Smith,Ford,Mustang,2000,Black,25/01/99
+Julian,Moore,Toyota,Yaris,2005,Red,13/04/05
+Joe,Black,Volvo,V40,2015,Gold,03/02/16
 ```
 
-| First Name  | Last Name | Make    | Model   | Year | Color |
-| ----------- | --------- | ------- | ------- | ---- | ----- |
-| John        | Smith     | Ford    | Mustang | 2000 | Black |
-| Julian      | Moore     | Toyota  | Yaris   | 2005 | Red   | 
-| Joe         | Black     | Volvo   | V40     | 2015 | Gold  |
+| First Name  | Last Name | Make    | Model   | Year | Color | Purchase Date |
+| ----------- | --------- | ------- | ------- | ---- | ----- | ------------- |
+| John        | Smith     | Ford    | Mustang | 2000 | Black | 25/01/99      | 
+| Julian      | Moore     | Toyota  | Yaris   | 2005 | Red   | 13/04/05      |
+| Joe         | Black     | Volvo   | V40     | 2015 | Gold  | 03/02/16      |
 
 This is just a list of vehicles owned by a given person.
 
 #### Working with YAML files
 
-*csv_converter* assumes that one or more columns represent an entity. In the data sample provided above we can identify two entities: *person* and *vehicle*.
+*csv_converter* assumes that one or more columns represent an entity. In the data sample provided above we can identify two entities: *owner* and *vehicle*. The columns *First Name* and *Last Name* are attributes of the vehicle owner while *Make, Model, Year, color* and *Purchase Date* are attributes of the vehicle. All attributes are strings, except for _Year_ and _Purchase Date_ which are integers and dates respectively.
+
+In order to process such data we need to provide *csv_converter* with the mappings that will specify what attributes belong to what entity, and the data type of each attribute. The following YAML represents such mappings:
+
+```
+owner:
+  first_name:
+    header: First Name
+  last_name:
+    header: Last Name
+vehicle:
+  make:
+    header: Make 
+  model:
+    header: Model
+  year:
+    header: Year
+  color:
+    header: Color
+  purchase_date:
+    header: Purchase Date
+```
+
+Given the previous input data and mappings _csv_converter_ will produce the following output:
+
+```
+[
+  {
+    "owner" => {
+      "first_name" => "John", 
+      "last_name" => "Smith"
+    }, 
+    "vehicle" => { 
+      "make" => "Ford", 
+      "model" => "Mustang", 
+      "year" => "2000", 
+      "color" => "Black", 
+      "purchase_date" => "25/01/99"
+    }
+  }, 
+  { 
+    "owner" => {
+      "first_name" => "Julian", 
+      "last_name" => "Moore" 
+    }, 
+    "vehicle" => {
+      "make" => "Toyota", 
+      "model" => "Yaris", 
+      "year" => "2005", 
+      "color" => "Red", 
+      "purchase_date" => "13/04/05"
+    }
+  }, 
+  { 
+    "owner" => {
+      "first_name" => "Joe", 
+      "last_name" => "Black" 
+    }, 
+    "vehicle" => {
+      "make" => "Volvo", 
+      "model" => "V40", 
+      "year" => "2015", 
+      "color" => "Gold", 
+      "purchase_date" => "03/02/16"
+    }
+  }
+]
+```
