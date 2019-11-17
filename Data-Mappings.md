@@ -15,7 +15,7 @@ Joe,Black,Volvo,V40,2015,Gold,03/02/16
 
 This is just a list of vehicles owned by a given person.
 
-#### Working with YAML files
+## Working with YAML files
 
 *csv_converter* assumes that one or more columns represent an entity. In the data sample provided above we can identify two entities: *owner* and *vehicle*. The columns *First Name* and *Last Name* are attributes of the vehicle owner while *Make, Model, Year, color* and *Purchase Date* are attributes of the vehicle. All attributes are strings, except for _Year_ and _Purchase Date_ which are integers and dates respectively.
 
@@ -86,7 +86,7 @@ Given the previous input data and mappings _csv_converter_ will produce the foll
 ]
 ```
 
-#### Try it yourself:
+#### Try it yourself
 
 ```ruby
 # run `bundle console` and execute the following code
@@ -124,3 +124,26 @@ rows     = CSV.parse(data, headers: true)
 mappings = YAML.load(config).with_indifferent_access
 CSVConverter::FileProcessor.new('vehicle_owners.csv', rows, mappings).call
 ```
+
+### Data conversions
+
+In addition to grouping the data, *csv_converter* allows you to convert it into the data type specified in the mappings. For example, if we wanted to have *Year* converted into an integer and *Purchase Date* converted into a date, you can use the following mappings for those attributes:
+
+```yml
+owner:
+  ...
+vehicle:
+  ...
+  year:
+    header: Year
+    converters:
+      integer:
+  ...
+  purchase_date:
+    header: Purchase Date
+    converters:
+      date:
+        date_format: "%m/%d/%y"
+```
+
+*csv_converter* supports data conversion to most of the native ruby classes but you can create a custom converter to process special cases. For more details on converters refer to the [Data Converters wiki](https://github.com/francisco-rojas/csv_converter/wiki/Data-Converters).
