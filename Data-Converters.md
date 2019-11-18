@@ -1,1 +1,0 @@
-Data converters are classes that take text input of an attribute and convert it from string to the data type specified in mappings.
