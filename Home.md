@@ -1,16 +1,3 @@
-### Table of Contents
-
-1. [Data Mappings](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings)
-    - [Mappings in YAML files](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#working-with-yaml-files)
-    - [Mappings in ruby hashes](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#mappings-in-ruby-hashes)
-    - [Processing data based on headers](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#processing-data-based-on-headers)
-    - [Processing data based on column position](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#processing-data-based-on-column-position)
-    - [Processing nested data](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#processing-nested-data-csv-within-csv)
-2. [Data Conversions](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions)
-
-
-## Introduction
-
 *csv_converter* takes tabulated data in the form of arrays or hashes and then groups and transforms such data based on the mappings provided. These guides assume that the following _vehicle_owners.csv_ file is being processed (for a more complex example check out the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec)):
 
 ```
