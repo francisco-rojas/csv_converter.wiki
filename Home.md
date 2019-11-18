@@ -81,7 +81,7 @@ or any Enumerable, such as ruby's `CSV::Table`, where each item of the collectio
 
 #### Try it yourself
 
-Here the code necessary to process the data above. This might be handy when following these guides.
+Here is the code necessary to process the data above. This might be handy when following these guides.
 
 ```ruby
 # run `bundle console` and execute the following code
@@ -119,4 +119,4 @@ rows     = CSV.parse(data, headers: true)
 mappings = YAML.load(config).with_indifferent_access
 CSVConverter::FileProcessor.new('vehicle_owners.csv', rows, mappings).call
 ```
-Basically, `CSVConverter::FileProcessor` is the main class used to process a data file. The first argument it receives it's the name of the file, required only to provided a meaningful error message when anything goes wrong but for nothing else. The second argument it receives is the data to be processed as specified above and the last arguments are the mappings used to process such data.
+Basically, `CSVConverter::FileProcessor` is the main class used to process a data file. The first argument it receives is the name of the file, required only to provided a meaningful error message when something goes wrong. The second argument it receives is the data to be processed as specified above and the last arguments are the mappings used to process such data.
