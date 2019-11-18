@@ -1,6 +1,6 @@
 ## Mappings in YAML files
 
-*csv_converter* assumes that one or more columns represent an entity. In the data sample provided we can identify two entities: *owner* and *vehicle*. The columns *First Name* and *Last Name* are attributes of the vehicle owner while *Make, Model, Year, color* and *Purchase Date* are attributes of the vehicle. All attributes are strings, except for _Year_ and _Purchase Date_ which are integers and dates respectively.
+*csv_converter* assumes that one or more columns represent an entity. In the [data sample](https://github.com/francisco-rojas/csv_converter/wiki) provided we can identify two entities: *owner* and *vehicle*. The columns *First Name* and *Last Name* are attributes of the vehicle owner while *Make, Model, Year, color* and *Purchase Date* are attributes of the vehicle. All attributes are strings, except for _Year_ and _Purchase Date_ which are integers and dates respectively.
 
 In order to process such data we need to provide *csv_converter* with the mappings that will specify what attributes belong to what entity, and the data type of each attribute. The following YAML represents such mappings:
 
@@ -22,7 +22,6 @@ vehicle:
   purchase_date:
     header: Purchase Date
 ```
-
 Given the previous input data and mappings _csv_converter_ will produce the following output:
 
 ```
@@ -68,7 +67,7 @@ Given the previous input data and mappings _csv_converter_ will produce the foll
   }
 ]
 ```
-
+As you can see, the keys `owner`and `vehicle` in the YAML are the names of the entities. `first_name` and `last_name` are the attributes of the owner and will be used as the keys of the owner hash being returned. The same principle applies to `make, model, year, color, purchase_date` which are the attributes of the vehicle.
 
 ## Mappings in ruby hashes
 ## Processing data based on headers
