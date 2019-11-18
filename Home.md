@@ -1,4 +1,4 @@
-*csv_converter* takes tabulated data in the form of arrays or hashes and then groups and transforms such data based on the mappings provided. For example, let's assume we want to process the following _vehicle_owners.csv_ file (for a more complex example check out the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec)):
+*csv_converter* takes tabulated data and then groups and transforms such data based on the mappings provided. For example, let's assume we want to process the following _vehicle_owners.csv_ file (for a more complex example check out the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec)):
 
 ```
 First Name,Last Name,Make,Model,Year,Color,Purchase Date
