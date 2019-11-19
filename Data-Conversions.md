@@ -1,6 +1,6 @@
-Data converters are classes that take text input of an attribute and convert it from string to the data type specified in mappings.
+Data converters are ruby classes that take the text representation of an attribute and converts it from string to the data type specified in the mappings.
 
-### Data conversions
+### Default Data Converters
 
 In addition to grouping the data, *csv_converter* allows you to convert it into the data type specified in the mappings. For example, if we wanted to have *Year* converted into an integer and *Purchase Date* converted into a date, you can use the following mappings for those attributes:
 
@@ -73,6 +73,8 @@ which will produce the following output:
   }
 ] 
 ```
-*csv_converter* supports data conversion to most of the native ruby classes but you can create a custom converter to process special cases. For more details on converters refer to the [Data Converters wiki](https://github.com/francisco-rojas/csv_converter/wiki/Data-Converters).
-
 ### Converter options
+### Custom Converter classes
+### Callable objects as converters
+### Aliasing Converters
+### Order of execution
