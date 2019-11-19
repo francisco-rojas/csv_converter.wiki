@@ -118,6 +118,11 @@ We can also use a ruby hash to store the mappings instead of using YAML. The has
   }
 } 
 ```
+## Mappings in hashes vs yml
+
+Both approaches produce the same output. The difference is based on convenience. If you want to generate the mappings dynamically then you might want to use a ruby hash instead of a yml file. Using a ruby hash also allows you to specify lambdas or procs as [data converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions).
+
+Using a yml allows you to make changes in a config file without modifying your code. Additionally, you can make use of *aliases* to reuse blocks which might come handy when passing the same `default_values`, `empty_values` or `truthy_values`. More on that on [converter options](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#converter-options).
 
 ## Processing data based on headers
 
