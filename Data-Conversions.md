@@ -74,3 +74,5 @@ which will produce the following output:
 ] 
 ```
 *csv_converter* supports data conversion to most of the native ruby classes but you can create a custom converter to process special cases. For more details on converters refer to the [Data Converters wiki](https://github.com/francisco-rojas/csv_converter/wiki/Data-Converters).
+
+### Converter options
