@@ -158,3 +158,91 @@ vehicle:
 It will produce the exact same output.
 
 ## Processing nested data
+
+To process a file that contains a whole entity within a single column like in the following example where the whole vehicle data is contained within a single column:
+
+```csv
+First Name,Last Name,Vehicle
+John,Smith,"Ford,Mustang,2000,Black,01/25/99"
+Julian,Moore,"Toyota,Yaris,2005,Red,04/15/05"
+Joe,Black,"Volvo,V40,2015,Gold,03/02/16"
+```
+
+| First Name  | Last Name |               Vehicle              |
+| ----------- | --------- | ---------------------------------- |
+| John        | Smith     | "Ford,Mustang,2000,Black,25/01/99" |
+| Julian      | Moore     | "Toyota,Yaris,2005,Red,13/04/05"   |
+| Joe         | Black     | "Volvo,V40,2015,Gold,03/02/16"     |
+
+the *nested* option can be used to tell *csv_converter* that the column contains a nested entity. Nested data doesn't contain any headers so attributes are read based on their column position within the nested data. Here are the required mappings in order to process this data:
+
+```yml
+owner:
+  first_name:
+    header: First Name
+  last_name:
+    header: Last Name
+vehicle:
+  nested: true
+  header: Vehicle
+  separator: ","
+  mappings:
+    make:
+      header: 0
+    model:
+      header: 1
+    year:
+      header: 2
+    color:
+      header: 3
+    purchase_date:
+      header: 4
+      converters:
+        date:
+          date_format: "%m/%d/%y"
+```
+Notice that the `vehicle` key contains the flag `nested` which tells *csv_converter* that this entity is nested within the column `Vehicle`. The `separator` is optional, by default *csv_converter* will try to split the contents of the column on each comma (","). However, if the nested data is separated by another character like semicolon you can set it using the `separator` option. Finally, the `mappings` key contains the mappings for the nested data just like in the [processing data based on column position](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#processing-data-based-on-column-position) section. These mappings produce the exact same output as the previous examples.
+
+#### Try it yourself
+
+```ruby
+require 'csv'
+require 'yaml'
+
+data = <<-DATA
+First Name,Last Name,Vehicle
+John,Smith,"Ford,Mustang,2000,Black,01/25/99"
+Julian,Moore,"Toyota,Yaris,2005,Red,04/15/05"
+Joe,Black,"Volvo,V40,2015,Gold,03/02/16"
+DATA
+
+config = <<-MAPPINGS
+owner:
+  first_name:
+    header: First Name
+  last_name:
+    header: Last Name
+vehicle:
+  nested: true
+  header: Vehicle
+  separator: ","
+  mappings:
+    make:
+      header: 0
+    model:
+      header: 1
+    year:
+      header: 2
+    color:
+      header: 3
+    purchase_date:
+      header: 4
+      converters:
+        date:
+          date_format: "%m/%d/%y"
+MAPPINGS
+
+rows = CSV.parse(data, headers: true)
+mappings = YAML.load(config).with_indifferent_access
+CSVConverter::FileProcessor.new('vehicle_owners.csv', rows, mappings).call
+```
