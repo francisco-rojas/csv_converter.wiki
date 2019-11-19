@@ -28,7 +28,7 @@ vehicle:
         date_format: "%m/%d/%y"
 ```
 Given the previous input data and mappings _csv_converter_ will produce the following output:
-```
+```ruby
 [
   {
     "owner" => { 
@@ -120,5 +120,36 @@ We can also use a ruby hash to store the mappings instead of using YAML. The has
 ```
 
 ## Processing data based on headers
+
+Refer to the examples above on how to process csv files with headers. Keep in mind, however, that if you are using "header converters" when using the ruby CSV library to load a csv file the value for `header` in the mappings must be the resulting header name after it has been processed. For example if the file has `First Name` as a column header and you load the file like this `CSV.read(path, headers: true, header_converters: :symbol)` then the value for `header` in the mappings must be `first_name` instead of `First Name`.
+
 ## Processing data based on column position
+
+When processing a file without headers, e.i., an array of arrays instead of an array of hashes, you must specify the index of the column in the array for each attribute. Here are the mappings for our sample data file assuming it doesn't have a headers row:
+
+```yml
+owner:
+  first_name:
+    header: 0
+  last_name:
+    header: 1
+vehicle:
+  make:
+    header: 2 
+  model:
+    header: 3
+  year:
+    header: 4
+    converters:
+      integer:
+  color:
+    header: 5
+  purchase_date:
+    header: 6
+    converters:
+      date:
+        date_format: "%m/%d/%y"
+```
+It will produce the exact same output.
+
 ## Processing nested data
