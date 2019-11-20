@@ -8,3 +8,8 @@
 * [Data Conversions](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions)
   * [Data Converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#data-converters)
   * [Built-in Converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#built-in-converters)
+  * [Converter Options](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#converter-options)
+  * [Custom Converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#custom-converters)
+  * [Callable Objects as Converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#callable-objects-as-converters)
+  * [Converter Aliases](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#converters-aliases)
+  * [Converters Order of Execution](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#converters-aliases)
