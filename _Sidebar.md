@@ -6,3 +6,5 @@
   * [Processing data based on column position](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#processing-data-based-on-column-position)
   * [Processing nested data](https://github.com/francisco-rojas/csv_converter/wiki/Data-Mappings#processing-nested-data-csv-within-csv)
 * [Data Conversions](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions)
+  * [Data Converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#data-converters)
+  * [Built-in Converters](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#built-in-converters)
