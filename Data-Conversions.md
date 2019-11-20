@@ -73,7 +73,7 @@ which will produce the following output:
   }
 ] 
 ```
-### Built in Converters
+### Built-in Converters
 
 *csv_converter* has built in converters that you can use to transform text into most ruby objects. Some of these converters require extra information in order to convert the data, others don't.
 
@@ -142,18 +142,22 @@ The following options are specific to some converters:
 
 **key_value_separator:** is required by `HashConverter` to split keys and values apart. As mentioned above, **item_separator** is also required by `HashConverter`. For example, given the string `"a:1, b:2, c:3"`, in order to produce the hash: `{"a" => 1, "b" => 2, "c" => 3}` then `item_separator` must be set to `","` and `key_value_separator` must be set to `":"`.
 
-##### Final notes on converters:
+#### Final notes on converters:
 
 Converters can receive zero or more options. For example, you can provide three options in the mapping for a date attribute: `empty_values`, `default` and `date_format`. The converter will first check if the value is evaluated as empty, if so it will return the default value and then the default value will be parsed into a date using the date format provided.
 
-Finally, if you define a custom converter, more on that below, you can provide any options that you might need for it.
+Finally, if you define a custom converter, more on that below, you can provide any options that you might need for it and they will be passed on initialization.
 
 For examples on how to use each of the converter options mentioned here please refer to the [specs](https://github.com/francisco-rojas/csv_converter/tree/master/spec/fixtures/files).
 
-### Custom Converter classes
+### Custom Converters
+
+If you need to perform a custom transformation on your data that is not supported by any of the [built-in converters](https://github.com/francisco-rojas/csv_converter/tree/master/lib/csv_converter/converters) you can define your own converter and simply specify the class name of your converter in the mappings. It will be treated as any other converter and will be passed both the data being processed and the options provided in the mappings as explained [above](https://github.com/francisco-rojas/csv_converter/wiki/Data-Conversions#built-in-converters)
 
 ### Callable objects as converters
 
-### Aliasing Converters
+### Converters Aliases
 
-### Order of execution
+### Converters Order of execution
+
+You can provide zero or more converters for an attribute. Converters are invoked in the order in which they are provided. Keep in mind, however, that the result of each converter is passed as the data input to each subsequent converter being invoked.
