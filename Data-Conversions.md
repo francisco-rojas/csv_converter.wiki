@@ -156,7 +156,13 @@ If you need to perform a custom transformation on your data that is not supporte
 
 ### Callable objects as converters
 
+If you are providing the mappings using a ruby hash then you can provide a lambda or a proc as a converter as you can see [here](https://github.com/francisco-rojas/csv_converter/blob/master/spec/support/helpers.rb#L76). The callable object will be passed the same data that is passed to each converter on initialization.
+
 ### Converters Aliases
+
+When providing the list of converters you can either provide the name of the class of the converter or the alias for such class. [Here](https://github.com/francisco-rojas/csv_converter/blob/master/lib/csv_converter.rb#L38) you can see the list of aliases for the built-in converters. In the specs you can also see mappings using class names and aliases.
+
+If you are defining a custom converter you can add an alias for it by calling `CSVConverter.add_alias` or `CSVConverter.add_aliases` as you can see [here](https://github.com/francisco-rojas/csv_converter/blob/master/spec/csv_converter_spec.rb). Your aliases will take precedence over the built-in aliases.
 
 ### Converters Order of execution
 
