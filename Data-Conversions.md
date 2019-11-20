@@ -122,11 +122,16 @@ As the comment above the class definition states this class converts or parses a
 
 Then it defines the `#call` and `#call!` methods. All `#call!` does is take the input data and the provided `date_format` and parse the string into a date using `Date.strptime`. If an error is raised during the date parsing process then `#call!` wraps the error in a `CSVConverter::Error` object which will contain the error message as well as the `options` provided to the converter. Besides the options provided to the converter in the mappings the `options` hash will also contain the filename, the row number and the column header/position of the data in order to facilitate debugging issues in data files.
 
-The `#call` method simply calls `#call!` catches the exception and returns the `nullable_object` for the converter. Whenever safe, the built-in converters will return and empty object of the expected class. For numeric or date objects, however, the built-in converters will simply return `nil`. You can check the source code of each converter so find out what it's nullable object is.
+The `#call` method simply calls `#call!` catches the exception and returns the `nullable_object` for the converter. Whenever safe, the built-in converters will return and empty object of the expected class. For numeric or date objects, however, the built-in converters will simply return `nil`. You can check the source code of each converter so find out what its nullable object is.
 
-### Handling Errors
 ### Converter options
-### Custom Converter classes
+
+**empty_values:** used when your file uses a specific word or character to identify the data as empty. For example, if the value "N/A" in a given column means that there is no data for such column then you can use `empty_values` to tell the converters to return the `default` value or the nullable object when such empty value is present.
+
+### Custom Converter classes
+
 ### Callable objects as converters
+
 ### Aliasing Converters
-### Order of execution
+
+### Order of execution
